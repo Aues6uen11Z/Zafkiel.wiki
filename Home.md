@@ -22,6 +22,7 @@ from zafkiel import auto_setup, find_click, Template, exists
 from zafkiel.ocr import Keyword
 from zafkiel.ui import Page, UI
 
+
 # 定义页面及页面间的跳转关系
 page_chat = Page(Template(r"chat_flag.png", record_pos=(-0.474, -0.249), resolution=(1471, 1044)))
 page_contacts = Page(Template(r"contacts_flag.png", record_pos=(-0.473, -0.209), resolution=(1471, 1044)))
