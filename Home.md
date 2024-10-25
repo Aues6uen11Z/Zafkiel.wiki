@@ -23,14 +23,6 @@ from zafkiel.ocr import Keyword
 from zafkiel.ui import Page, UI
 
 
-# 定义页面及页面间的跳转关系
-page_chat = Page(Template(r"chat_flag.png", record_pos=(-0.474, -0.249), resolution=(1471, 1044)))
-page_contacts = Page(Template(r"contacts_flag.png", record_pos=(-0.473, -0.209), resolution=(1471, 1044)))
-page_contacts.link(Template(r"contacts_goto_chat.png", record_pos=(-0.473, -0.249), resolution=(1471, 1044)),
-                   destination=page_chat)
-page_chat.link(Template(r"chat_goto_contacts.png", record_pos=(-0.475, -0.211), resolution=(1471, 1044)),
-               destination=page_contacts)
-
 # 连接设备
 auto_setup(str(Path.cwd()), devices=["WindowsPlatform:///?title=QQ", ])
 
@@ -39,6 +31,13 @@ find_click(Template(r"settings.png", record_pos=(-0.474, 0.334), resolution=(147
 if exists(Template(r"phone.png", (-0.37, -0.279), (1471, 1044), Keyword('我的手机'))):
     print('Found')
 
+# 定义页面及页面间的跳转关系
+page_chat = Page(Template(r"chat_flag.png", record_pos=(-0.474, -0.249), resolution=(1471, 1044)))
+page_contacts = Page(Template(r"contacts_flag.png", record_pos=(-0.473, -0.209), resolution=(1471, 1044)))
+page_contacts.link(Template(r"contacts_goto_chat.png", record_pos=(-0.473, -0.249), resolution=(1471, 1044)),
+                   destination=page_chat)
+page_chat.link(Template(r"chat_goto_contacts.png", record_pos=(-0.475, -0.211), resolution=(1471, 1044)),
+               destination=page_contacts)
 # 页面跳转
 qq_ui = UI()
 qq_ui.ui_ensure(page_chat)
